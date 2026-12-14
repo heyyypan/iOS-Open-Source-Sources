@@ -24,7 +24,7 @@
           "minOSVersion": "26.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/LinkPass888/AirBeep/main/airbeep/Assets.xcassets/AppIcon.appiconset/icon-light.png"
+      "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/airbeep.png"
     },
     {
       "name": "Facet",
@@ -44,7 +44,7 @@
           "minOSVersion": "16.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"
+      "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/facet.png"
     },
     {
       "name": "WQManager",
@@ -64,7 +64,7 @@
           "minOSVersion": "26.0"
         }
       ],
-      "iconURL": "https://raw.githubusercontent.com/hseons/WQManager/main/WQManager/WQManager/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"
+      "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/wqmanager.png"
     }
   ]
 }
