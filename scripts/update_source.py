@@ -3,6 +3,7 @@ import io, json, os, plistlib, re, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
+import cairosvg
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -75,6 +76,7 @@ def inspect_latest(cfg):
 
 def main():
     ICON_DIR.mkdir(exist_ok=True)
+    cairosvg.svg2png(url=str(ROOT/"assets/source-icon.svg"),write_to=str(ICON_DIR/"source.png"),output_width=1024,output_height=1024)
     old={}
     if OUTPUT.exists():
         try: old={a.get("name"):a for a in json.loads(OUTPUT.read_text()).get("apps",[])}
