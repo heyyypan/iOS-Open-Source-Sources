@@ -86,6 +86,26 @@
           "minOSVersion": "15.0"
         }
       ]
+    },
+    {
+      "name": "全局高刷",
+      "bundleIdentifier": "com.yoroin.globalrefresh",
+      "developerName": "Yoroin",
+      "subtitle": "全局高刷悬浮窗",
+      "localizedDescription": "基于 iOS 画中画的悬浮窗工具，可辅助部分 ProMotion 设备获得更高刷新率表现。",
+      "developerWebsite": "https://github.com/Yoroin/GlobalRefresh-PiP",
+      "iconURL": "https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/master/assets/app-icon.png",
+      "versions": [
+        {
+          "version": "1.1.2",
+          "buildVersion": "2026112101",
+          "date": "2026-11-20T10:21:33Z",
+          "downloadURL": "https://github.com/Yoroin/GlobalRefresh-PiP/releases/download/v1.1.2/GlobalRefresh_1.1.2_2026112101_unsigned.ipa",
+          "size": 7878284,
+          "localizedDescription": "GlobalRefresh 1.1.2 正式版。提供通用未签名 IPA，可使用牛蛙助手、AltStore、Sideloadly 等工具自行签名安装。构建号：2026112101。SHA-256：776b590301dc70314323d8f5b0d3055d6d04e7b093b184d8c8d05eb363537e74。",
+          "minOSVersion": "15.0"
+        }
+      ]
     }
   ]
 }
