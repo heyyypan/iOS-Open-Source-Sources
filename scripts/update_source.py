@@ -12,9 +12,9 @@ ICON_DIR = ROOT / "icons"
 API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main"
 APPS = [
-    {"repo":"LinkPass888/AirBeep","name":"AirBeep","developer":"LinkPass888","description":"自定义录音提示音工具。"},
-    {"repo":"huami1314/Facet","name":"Facet","developer":"huami1314","description":"iOS 钱包卡面、状态栏与系统自定义工具。"},
-    {"repo":"hseons/WQManager","name":"WQManager","developer":"hseons","description":"iOS 应用数据管理、备份与缓存清理工具。"},
+    {"repo":"LinkPass888/AirBeep","name":"AirBeep","developer":"LinkPass888","description":"自定义录音提示音工具。","icon_url":"https://raw.githubusercontent.com/LinkPass888/AirBeep/main/airbeep/Assets.xcassets/AppIcon.appiconset/icon-light.png"},
+    {"repo":"huami1314/Facet","name":"Facet","developer":"huami1314","description":"iOS 钱包卡面、状态栏与系统自定义工具。","icon_url":"https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"},
+    {"repo":"hseons/WQManager","name":"WQManager","developer":"hseons","description":"iOS 应用数据管理、备份与缓存清理工具。","icon_url":"https://raw.githubusercontent.com/hseons/WQManager/main/WQManager/WQManager/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"},
 ]
 S = requests.Session()
 S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
@@ -101,18 +101,9 @@ def main():
                 "subtitle":cfg["description"],
                 "localizedDescription":cfg["description"],
                 "tintColor":"5A8DEE",
+                "iconURL":cfg["icon_url"],
                 "versions":[v],
             }
-            if icon:
-                icon_path=ICON_DIR/(safe_icon_name(cfg["name"])+".png")
-                with Image.open(io.BytesIO(icon)) as im:
-                    im.convert("RGBA").save(icon_path,format="PNG",optimize=True)
-                app["iconURL"]=f"{RAW}/icons/{icon_path.name}"
-            elif cfg["name"] in old and old[cfg["name"]].get("iconURL"):
-                app["iconURL"]=old[cfg["name"]]["iconURL"]
-                print(f"WARN {cfg['name']}: no icon found in IPA; retaining previous icon URL")
-            else:
-                print(f"WARN {cfg['name']}: no icon found in IPA")
             apps.append(app)
             print(f"OK {cfg['name']}: {rel['tag_name']} -> {v['version']} ({v['buildVersion']}) {info['CFBundleIdentifier']}")
         except Exception as e:
