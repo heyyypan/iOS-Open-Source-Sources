@@ -12,9 +12,9 @@ ICON_DIR = ROOT / "icons"
 API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main"
 APPS = [
-    {"repo":"LinkPass888/AirBeep","name":"AirBeep","developer":"LinkPass888","description":"自定义录音提示音工具。","icon_url":"https://raw.githubusercontent.com/LinkPass888/AirBeep/main/airbeep/Assets.xcassets/AppIcon.appiconset/icon-light.png"},
-    {"repo":"huami1314/Facet","name":"Facet","developer":"huami1314","description":"iOS 钱包卡面、状态栏与系统自定义工具。","icon_url":"https://raw.githubusercontent.com/huami1314/Facet/main/Sources/Assets.xcassets/AppIcon.appiconset/AppIcon.png"},
-    {"repo":"hseons/WQManager","name":"WQManager","developer":"hseons","description":"iOS 应用数据管理、备份与缓存清理工具。","icon_url":"https://raw.githubusercontent.com/hseons/WQManager/main/WQManager/WQManager/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png"},
+    {"repo":"LinkPass888/AirBeep","name":"AirBeep","developer":"LinkPass888","description":"自定义录音提示音工具。","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/airbeep.png"},
+    {"repo":"huami1314/Facet","name":"Facet","developer":"huami1314","description":"iOS 钱包卡面、状态栏与系统自定义工具。","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/facet.png"},
+    {"repo":"hseons/WQManager","name":"WQManager","developer":"hseons","description":"iOS 应用数据管理、备份与缓存清理工具。","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/wqmanager.png"},
 ]
 S = requests.Session()
 S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
