@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - 'scripts/update_source.py'
+      - 'assets/source-icon.svg'
       - '.github/workflows/update-source.yml'
   workflow_dispatch:
   schedule:
