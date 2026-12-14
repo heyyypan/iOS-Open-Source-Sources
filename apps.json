@@ -1,8 +1,10 @@
 {
-  "name": "iOS Open Source Apps",
-  "subtitle": "Open-source iOS apps synced from official GitHub releases.",
-  "description": "Automatically maintained AltStore / SideStore source.",
+  "name": "iOS 开源 APP 订阅源",
+  "identifier": "heyyypan.ios-open-source-sources",
+  "subtitle": "精选开源 iOS 应用，自动跟踪官方 GitHub 更新。",
+  "description": "收录 AirBeep、Facet 和 WQManager。",
   "website": "https://github.com/heyyypan/iOS-Open-Source-Sources",
+  "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/source.png",
   "apps": [
     {
       "name": "AirBeep",
