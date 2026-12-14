@@ -1,0 +1,65 @@
+{
+  "name": "iOS Open Source Apps",
+  "subtitle": "Open-source iOS apps synced from official GitHub releases.",
+  "description": "Automatically maintained AltStore / SideStore source.",
+  "website": "https://github.com/heyyypan/iOS-Open-Source-Sources",
+  "apps": [
+    {
+      "name": "AirBeep",
+      "bundleIdentifier": "com.linkpass888.airbeep",
+      "developerName": "LinkPass888",
+      "subtitle": "Custom recording beep utility.",
+      "localizedDescription": "Custom recording beep utility.",
+      "tintColor": "5A8DEE",
+      "versions": [
+        {
+          "version": "3.0.7",
+          "buildVersion": "26",
+          "date": "2026-12-14T07:24:35Z",
+          "downloadURL": "https://github.com/LinkPass888/AirBeep/releases/download/v3.0.7/airbeep-v3.0.7-unsigned.ipa",
+          "size": 256987,
+          "localizedDescription": "## [3.0.7] - 2026-12-14\r\n\r\n### English / Added\r\n- **Signature warning.** If the signed application-identifier does not match\r\n  the app's bundle id, a one-time alert says the two disagree and the app may\r\n  not work.\r\n\r\n### English / Fixed\r\n- **Works without iCloud Drive.** When the iCloud Drive carrier bookmark could\r\n  not be built, every operation failed. It now falls back to the app's own\r\n  container as the carrier, so iCloud Drive is no longer required.\r\n\r\n### English / Removed\r\n- The iCloud Drive hints on the home screen and in the notes below the\r\n  switches, which are no longer needed.\r\n\r\n---\r\n\r\n### 中文 / 新增\r\n- **签名提醒。** 当签名的证书 application-identifier 与软件 bundle identifier\r\n  不一致时，启动后会弹窗提示可能无法使用。\r\n\r\n### 中文 / 修复\r\n- **不依赖 iCloud 云盘。** 原先 iCloud 云盘的 carrier 书签建不出来时，\r\n  所有操作都会失败；现在改为回退到 App 自己的容器作为 carrier，\r\n  不再需要开启 iCloud 云盘。\r\n\r\n### 中文 / 移除\r\n- 首页和开关下方关于 iCloud 云盘的提示，已经不再需要。\r\n\r\n---\r\n\r\n**Requirements / 系统要求**：iOS/iPadOS 26.0 – 27.3 RC（之后的版本未经测试，但不拦截 / later versions untested, not blocked）。\r\n",
+          "minOSVersion": "26.0"
+        }
+      ]
+    },
+    {
+      "name": "Facet",
+      "bundleIdentifier": "com.huami.facet",
+      "developerName": "huami1314",
+      "subtitle": "iOS Wallet card face, status bar and system customization utility.",
+      "localizedDescription": "iOS Wallet card face, status bar and system customization utility.",
+      "tintColor": "5A8DEE",
+      "versions": [
+        {
+          "version": "0.2.3",
+          "buildVersion": "1",
+          "date": "2026-12-14T12:46:40Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.2.3/Facet_0.2.3.ipa",
+          "size": 1597951,
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.2.3/CHANGELOG_ZH-CN.md)\n\n### Added\n\n- **iPhone Duo & iPad adaptive display support**: supports full-screen resizing on unfolded inner displays and all orientations without triggering the unadapted compatibility prompt.\n- **Expanded Camera switches** (automatically filtered by device model and iOS version):\n  - Always-on top indicators: live physical lens aperture, manual focus position, and Dual Capture front PIP indicator.\n  - Practical switches: single shot on self-timer (disables 10-photo burst), preserve all Camera settings, night starburst mitigation, C2PA provenance capture, orientation guide overlay, mute video recording audio, and alternate Camera UI layout.\n  - Advanced overrides: Personal Photographer mode (iOS 27+), plus Smart Framing, Cinematic audio mixing, TrueVideo, and Ultra Wide/Telephoto Night mode on older models.\n- **Four new System Tweaks groups** (all with in-place backups and one-tap restore):\n  - **Display**: high refresh rate and Variable Refresh Rate (VRR) on external USB-C displays.\n  - **Safari**: unlimited tabs (removes the 500-tab limit) and built-in automatic dark mode for web pages (iOS 27+).\n  - **Clipboard**: disable Universal Clipboard while keeping Handoff, announce all silent background pastes, and play a sound on paste.\n  - **Accessibility**: hide the Back Tap confirmation banner, enhanced percussion/vocals in Music Haptics, and AssistiveTouch bubble mode.\n\n### Fixed\n\n- Fixed Call Tones silencing failing on iOS 27 devices where `StopDisclosure.caf` is absent or replaced by a directory.\n- Fixed preference backup permission errors when saving System Tweaks or Camera switches on some systems.\n- Fixed \"Dual front & rear video\" resetting after a force restart.\n\n",
+          "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
+      "name": "WQManager",
+      "bundleIdentifier": "mumu.pduola.WQManager",
+      "developerName": "hseons",
+      "subtitle": "iOS app data manager, backup tool and cache cleaner.",
+      "localizedDescription": "iOS app data manager, backup tool and cache cleaner.",
+      "tintColor": "5A8DEE",
+      "versions": [
+        {
+          "version": "0.7.1",
+          "buildVersion": "10",
+          "date": "2026-12-10T10:02:06Z",
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.1/WQManager-0.7.1.ipa",
+          "size": 1725248,
+          "localizedDescription": "**备份加密，扫描提速，界面体验升级**\n\n- 备份默认加密，支持恢复密码、带密码导出和加密 Wi-Fi 迁移。\n- 优化应用扫描、大文件浏览与文件搜索速度。\n- 设置页重新分组，更新备份时间线、详情页及备份恢复进度界面，修复多处问题。\n\n感谢伙伴 @JoiHouse（钟意小屋）对本次功能开发、界面优化与问题修复的贡献！\n\n**升级提示**\n\n升级后请勿降回 0.7.0；Wi-Fi 迁移需要两台设备均为 0.7.1 或更高版本。请妥善保存恢复密码和导出密码，删除 App 会同时删除本机备份。\n\n**安装**\n\n0.7.1（构建 10），ldid 签名。重签安装时，请为主 App 和分享扩展保留 App Group `group.mumu.wqmanager`。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.1.ipa` | 0.7.1 (build 10)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.7.1.ipa.sha256` | SHA-256 |\n| `WQManager-0.7.1-dSYM.zip` | 调试符号 |\n\n```\n30d7df06d6ed6f0270fd9fda59fc52395df2d73ecaa62aa88926066d9b374e63  WQManager-0.7.1.ipa\n```\n",
+          "minOSVersion": "26.0"
+        }
+      ]
+    }
+  ]
+}
