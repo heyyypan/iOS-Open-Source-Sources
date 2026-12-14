@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-import io, json, os, plistlib, zipfile
+import io, json, os, plistlib, re, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
+from PIL import Image
+import cairosvg
 
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "apps.json"
+ICON_DIR = ROOT / "icons"
 API = "https://api.github.com"
+RAW = "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main"
 APPS = [
-    {"repo":"LinkPass888/AirBeep","name":"AirBeep","developer":"LinkPass888","description":"Custom recording beep utility."},
-    {"repo":"huami1314/Facet","name":"Facet","developer":"huami1314","description":"iOS Wallet card face, status bar and system customization utility."},
-    {"repo":"hseons/WQManager","name":"WQManager","developer":"hseons","description":"iOS app data manager, backup tool and cache cleaner."},
+    {"repo":"LinkPass888/AirBeep","name":"AirBeep","developer":"LinkPass888","description":"自定义录音提示音工具。"},
+    {"repo":"huami1314/Facet","name":"Facet","developer":"huami1314","description":"iOS 钱包卡面、状态栏与系统自定义工具。"},
+    {"repo":"hseons/WQManager","name":"WQManager","developer":"hseons","description":"iOS 应用数据管理、备份与缓存清理工具。"},
 ]
 S = requests.Session()
 S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
@@ -19,6 +23,34 @@ if os.getenv("GITHUB_TOKEN"):
 
 def get_json(url):
     r=S.get(url,timeout=60); r.raise_for_status(); return r.json()
+
+def safe_icon_name(name):
+    return re.sub(r"[^a-z0-9-]+","-",name.lower()).strip("-")
+
+def extract_app_icon(z, app_root, info):
+    icon_files=[]
+    primary=info.get("CFBundleIcons",{}).get("CFBundlePrimaryIcon",{})
+    icon_files += primary.get("CFBundleIconFiles",[]) or []
+    icon_files += info.get("CFBundleIconFiles",[]) or []
+    candidates=[]
+    names=z.namelist()
+    for base in icon_files:
+        for n in names:
+            if n.startswith(app_root) and (n.rsplit("/",1)[-1] == base or n.rsplit("/",1)[-1].startswith(base+"@")) and n.lower().endswith(".png"):
+                candidates.append(n)
+    if not candidates:
+        return None
+    best=None
+    for path in dict.fromkeys(candidates):
+        try:
+            raw=z.read(path)
+            with Image.open(io.BytesIO(raw)) as im:
+                score=im.width*im.height
+                if best is None or score>best[0]:
+                    best=(score,raw)
+        except Exception:
+            continue
+    return best[1] if best else None
 
 def inspect_latest(cfg):
     rel=get_json(f"{API}/repos/{cfg['repo']}/releases/latest")
@@ -34,12 +66,16 @@ def inspect_latest(cfg):
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         paths=[n for n in z.namelist() if n.startswith("Payload/") and n.endswith(".app/Info.plist") and ".appex/" not in n]
         if not paths: raise RuntimeError("IPA has no main app Info.plist")
-        info=plistlib.loads(z.read(sorted(paths,key=lambda p:(p.count("/"),p))[0]))
+        info_path=sorted(paths,key=lambda p:(p.count("/"),p))[0]
+        info=plistlib.loads(z.read(info_path))
+        icon=extract_app_icon(z,info_path.rsplit("/",1)[0]+"/",info)
     keys=("CFBundleIdentifier","CFBundleShortVersionString","CFBundleVersion")
     if any(not info.get(k) for k in keys): raise RuntimeError("IPA Info.plist lacks bundle/version/build metadata")
-    return rel,asset,info
+    return rel,asset,info,icon
 
 def main():
+    ICON_DIR.mkdir(exist_ok=True)
+    cairosvg.svg2png(url=str(ROOT/"assets/source-icon.svg"),write_to=str(ICON_DIR/"source.png"),output_width=1024,output_height=1024)
     old={}
     if OUTPUT.exists():
         try: old={a.get("name"):a for a in json.loads(OUTPUT.read_text()).get("apps",[])}
@@ -48,7 +84,7 @@ def main():
     failures=[]
     for cfg in APPS:
         try:
-            rel,asset,info=inspect_latest(cfg)
+            rel,asset,info,icon=inspect_latest(cfg)
             v={
                 "version":str(info["CFBundleShortVersionString"]),
                 "buildVersion":str(info["CFBundleVersion"]),
@@ -58,7 +94,7 @@ def main():
                 "localizedDescription":(rel.get("body") or cfg["description"])[:12000],
             }
             if info.get("MinimumOSVersion"): v["minOSVersion"]=str(info["MinimumOSVersion"])
-            apps.append({
+            app={
                 "name":cfg["name"],
                 "bundleIdentifier":info["CFBundleIdentifier"],
                 "developerName":cfg["developer"],
@@ -66,7 +102,18 @@ def main():
                 "localizedDescription":cfg["description"],
                 "tintColor":"5A8DEE",
                 "versions":[v],
-            })
+            }
+            if icon:
+                icon_path=ICON_DIR/(safe_icon_name(cfg["name"])+".png")
+                with Image.open(io.BytesIO(icon)) as im:
+                    im.convert("RGBA").save(icon_path,format="PNG",optimize=True)
+                app["iconURL"]=f"{RAW}/icons/{icon_path.name}"
+            elif cfg["name"] in old and old[cfg["name"]].get("iconURL"):
+                app["iconURL"]=old[cfg["name"]]["iconURL"]
+                print(f"WARN {cfg['name']}: no icon found in IPA; retaining previous icon URL")
+            else:
+                print(f"WARN {cfg['name']}: no icon found in IPA")
+            apps.append(app)
             print(f"OK {cfg['name']}: {rel['tag_name']} -> {v['version']} ({v['buildVersion']}) {info['CFBundleIdentifier']}")
         except Exception as e:
             print(f"ERROR {cfg['repo']}: {e}")
@@ -74,10 +121,12 @@ def main():
             else: failures.append(cfg["repo"])
     if failures: raise RuntimeError("No verified IPA or previous entry for: "+", ".join(failures))
     source={
-        "name":"iOS Open Source Apps",
-        "subtitle":"Open-source iOS apps synced from official GitHub releases.",
-        "description":"Automatically maintained AltStore / SideStore source.",
+        "name":"iOS 开源 APP 订阅源",
+        "identifier":"heyyypan.ios-open-source-sources",
+        "subtitle":"精选开源 iOS 应用，自动跟踪官方 GitHub 更新。",
+        "description":"收录 AirBeep、Facet 和 WQManager。",
         "website":"https://github.com/heyyypan/iOS-Open-Source-Sources",
+        "iconURL":f"{RAW}/icons/source.png",
         "apps":apps,
     }
     OUTPUT.write_text(json.dumps(source,ensure_ascii=False,indent=2)+"\n")
