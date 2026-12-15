@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-import io, json, os, plistlib, re, zipfile
+import io, json, os, plistlib, re, time, zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 import requests
@@ -22,7 +22,17 @@ if os.getenv("GITHUB_TOKEN"):
     S.headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
 
 def get_json(url):
-    r=S.get(url,timeout=60); r.raise_for_status(); return r.json()
+    last_error = None
+    for attempt in range(3):
+        try:
+            r=S.get(url,timeout=60)
+            r.raise_for_status()
+            return r.json()
+        except requests.RequestException as e:
+            last_error = e
+            if attempt == 2: raise
+            time.sleep(2 ** attempt)
+    raise last_error
 
 def safe_icon_name(name):
     return re.sub(r"[^a-z0-9-]+","-",name.lower()).strip("-")
@@ -53,11 +63,21 @@ def extract_app_icon(z, app_root, info):
     return best[1] if best else None
 
 def inspect_latest(cfg):
-    rel=get_json(f"{API}/repos/{cfg['repo']}/releases/latest")
-    if rel.get("draft") or rel.get("prerelease"):
-        raise RuntimeError("latest release is not stable")
-    assets=[a for a in rel.get("assets",[]) if a.get("name","").lower().endswith(".ipa")]
-    if not assets: raise RuntimeError("latest stable release has no IPA asset")
+    # Search recent stable releases instead of relying only on /releases/latest.
+    # Some projects publish release notes before the IPA asset is attached.
+    releases=get_json(f"{API}/repos/{cfg['repo']}/releases?per_page=20")
+    rel=None
+    assets=[]
+    for candidate in releases:
+        if candidate.get("draft") or candidate.get("prerelease"):
+            continue
+        candidate_assets=[a for a in candidate.get("assets",[]) if a.get("name","").lower().endswith(".ipa")]
+        if candidate_assets:
+            rel=candidate
+            assets=candidate_assets
+            break
+    if rel is None:
+        raise RuntimeError("no recent stable release with an IPA asset")
     assets.sort(key=lambda a:("unsigned" not in a["name"].lower(),a["name"].lower()))
     asset=assets[0]
     r=S.get(asset["browser_download_url"],timeout=180); r.raise_for_status()
@@ -107,7 +127,7 @@ def main():
             apps.append(app)
             print(f"OK {cfg['name']}: {rel['tag_name']} -> {v['version']} ({v['buildVersion']}) {info['CFBundleIdentifier']}")
         except Exception as e:
-            print(f"ERROR {cfg['repo']}: {e}")
+            print(f"::warning::Could not update {cfg['name']} from {cfg['repo']}: {e}")
             if cfg["name"] in old: apps.append(old[cfg["name"]])
             else: failures.append(cfg["repo"])
     if failures: raise RuntimeError("No verified IPA or previous entry for: "+", ".join(failures))
