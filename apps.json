@@ -98,12 +98,12 @@
       "developerWebsite": "https://github.com/Mikasa-san/Samae",
       "versions": [
         {
-          "version": "2.7",
+          "version": "2.7.1",
           "buildVersion": "1",
-          "date": "2026-12-22T03:37:58Z",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.7/Samae-v2.7.ipa",
-          "size": 8624989,
-          "localizedDescription": "iOS 系统自定义工具箱，包含图标主题、壁纸、状态栏、系统设置与设备个性化功能。",
+          "date": "2026-12-22T15:27:07Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.7.1/Samae-v2.7.1.ipa",
+          "size": 8638961,
+          "localizedDescription": "Added Mobile Gestalt support for iOS 27.3-27.4 beta 1",
           "minOSVersion": "26.0"
         }
       ]
