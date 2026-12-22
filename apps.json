@@ -48,7 +48,7 @@
     },
     {
       "name": "WQManager",
-      "bundleIdentifier": "mumu.pduola.WQManager",
+      "bundleIdentifier": "mumu.pduola.HDManager",
       "developerName": "hseons",
       "subtitle": "iOS 应用数据管理、备份与缓存清理工具。",
       "localizedDescription": "iOS 应用数据管理、备份与缓存清理工具。",
@@ -56,13 +56,13 @@
       "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/wqmanager.png",
       "versions": [
         {
-          "version": "0.7.1",
-          "buildVersion": "10",
-          "date": "2026-12-10T10:02:06Z",
-          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.1/WQManager-0.7.1.ipa",
-          "size": 1725248,
-          "localizedDescription": "**备份加密，扫描提速，界面体验升级**\n\n- 备份默认加密，支持恢复密码、带密码导出和加密 Wi-Fi 迁移。\n- 优化应用扫描、大文件浏览与文件搜索速度。\n- 设置页重新分组，更新备份时间线、详情页及备份恢复进度界面，修复多处问题。\n\n感谢伙伴 @JoiHouse（钟意小屋）对本次功能开发、界面优化与问题修复的贡献！\n\n**升级提示**\n\n升级后请勿降回 0.7.0；Wi-Fi 迁移需要两台设备均为 0.7.1 或更高版本。请妥善保存恢复密码和导出密码，删除 App 会同时删除本机备份。\n\n**安装**\n\n0.7.1（构建 10），ldid 签名。重签安装时，请为主 App 和分享扩展保留 App Group `group.mumu.wqmanager`。\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.1.ipa` | 0.7.1 (build 10)，ldid 签名，`mumu.pduola.WQManager` |\n| `WQManager-0.7.1.ipa.sha256` | SHA-256 |\n| `WQManager-0.7.1-dSYM.zip` | 调试符号 |\n\n```\n30d7df06d6ed6f0270fd9fda59fc52395df2d73ecaa62aa88926066d9b374e63  WQManager-0.7.1.ipa\n```\n",
-          "minOSVersion": "26.0"
+          "version": "0.7.2",
+          "buildVersion": "13",
+          "date": "2026-12-22T04:30:47Z",
+          "downloadURL": "https://github.com/hseons/WQManager/releases/download/v0.7.2/HDmanager-0.7.2.ipa",
+          "size": 1852373,
+          "localizedDescription": "**空间透镜移动与复制、崩溃记录、备份变化提示，HDManager 支持 LiveContainer 访客环境**\n\n- WQManager 与 HDManager 同步升级到 0.7.2：新增「移动到…」「复制到…」、意外退出后的崩溃报告、备份期间文件持续变化提示。\n- 修复扫描失败、项目受限和保留旧索引时的原因说明；开启「减弱动态效果」时进度提示不再被灵动岛遮挡。\n- HDManager 修复 LiveContainer 访客环境下的访问与 App 枚举：hotd0g 连接失败时在未修补系统上回落到 worse_query，解析真实 App Group 目录；直接列 App 容器失败后继续标准枚举，并在扫描诊断中记录失败原因。\n\n**安装**\n\n| 文件 | 说明 |\n| --- | --- |\n| `WQManager-0.7.2.ipa` | WQManager 0.7.2（构建 11），ldid 签名，`mumu.pduola.WQManager`，App Group `group.mumu.wqmanager` |\n| `WQManager-0.7.2.ipa.sha256` | WQManager SHA-256 |\n| `WQManager-0.7.2-dSYM.zip` | WQManager 调试符号 |\n| `HDmanager-0.7.2.ipa` | HDManager 0.7.2（构建 13），ldid 签名（Team `7CWD652HZ9`），`mumu.pduola.HDManager`，App Group `group.mumu.wqmanager.hotd0g` |\n| `HDmanager-0.7.2.ipa.sha256` | HDManager SHA-256 |\n| `HDmanager-0.7.2-dSYM.zip` | HDManager 调试符号 |\n\n```\ndf15fd5bbc556e5c44e2f772e489532a4fd4675150a6d1abebdc7d2e273e8eb7  WQManager-0.7.2.ipa\n7ba8e79392afe786cddc45843f6172e45da3f2d1f065f3c15bcf7e7afe0afa81  HDmanager-0.7.2.ipa\n```\n\n**升级提示**\n\n本次不更改备份格式或历史存储目录。升级前请另存重要备份，并确保能找到加密备份的恢复密码。HDManager 与 WQManager 共享备份格式，但保留各自的存储与发布记录。\n",
+          "minOSVersion": "16.0"
         }
       ]
     },
@@ -98,12 +98,12 @@
       "developerWebsite": "https://github.com/Mikasa-san/Samae",
       "versions": [
         {
-          "version": "2.6.2",
+          "version": "2.7",
           "buildVersion": "1",
-          "date": "2026-12-20T16:20:07Z",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.6.2/Samae-v2.6.2.ipa",
-          "size": 8206274,
-          "localizedDescription": "# 🩹 Samae 2.6.2\r\n\r\n## 🖼️ PosterBoard — stuck-on-apply fixed\r\n- Applying a wallpaper no longer freezes PosterBoard or stops it from opening. Collections wallpapers now install to a **single** provider — the active one (the extension that has `ProviderInfo.plist`) — instead of being written to both the legacy and the modern Posters extension. The duplicate UUID across both folders was making PosterBoard trap in `+[PFPosterCollection postersByUUID:]`.\r\n- Falls back to the modern `Posters.CollectionsPosterApp` provider when the legacy one isn't active, creating its `ProviderInfo.plist` if needed.\r\n\r\n## 🧠 MobileGestalt — Device artwork (Subtype)\r\n- New **Subtype** spoof: write `ArtworkDeviceSubType` into the `ArtworkTraits` dictionary to relocate the Dynamic Island or mimic another device's artwork — iPhone 14 Pro, 14 Pro Max, 15 Pro Max, 16 Pro / Pro Max, iPhone Air, 18 Pro Max. iPhone only, version-aware, with the usual automatic backup and Restore.",
+          "date": "2026-12-22T03:37:58Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/2.7/Samae-v2.7.ipa",
+          "size": 8624989,
+          "localizedDescription": "iOS 系统自定义工具箱，包含图标主题、壁纸、状态栏、系统设置与设备个性化功能。",
           "minOSVersion": "26.0"
         }
       ]
