@@ -8,6 +8,8 @@
 - Facet
 - WQManager
 - 全局高刷（GlobalRefresh-PiP）
+- Samae
+- CatLoc
 
 ## 添加订阅
 
@@ -17,4 +19,4 @@
 
 ## 自动更新
 
-GitHub Actions 定时检查各项目最新正式版，并从 IPA 中读取版本、构建号和系统要求。某个项目暂时无法获取时，会保留该应用上一次成功生成的数据。
+GitHub Actions 每小时检查各项目最新正式版，并从 IPA 中读取版本、构建号、Bundle ID、最低系统版本及应用图标。某个项目暂时无法获取时，会保留该应用上一次成功生成的数据。
