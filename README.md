@@ -10,6 +10,7 @@
 - 全局高刷（GlobalRefresh-PiP）
 - Samae
 - CatLoc
+- iReloc
 
 ## 添加订阅
 
