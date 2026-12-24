@@ -136,7 +136,7 @@
       "subtitle": "本机虚拟外设定位模拟工具。",
       "localizedDescription": "iPhone 与 iPad 本机虚拟外设定位模拟工具，支持地图选点、轨迹模拟、虚拟摇杆、多源地图与 Apple 快捷指令。",
       "tintColor": "5A8DEE",
-      "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/ireloc.png",
+      "iconURL": "https://raw.githubusercontent.com/copymuse/iReloc/main/docs/icon.png",
       "developerWebsite": "https://github.com/copymuse/iReloc",
       "versions": [
         {
