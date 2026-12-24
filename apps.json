@@ -2,7 +2,7 @@
   "name": "iOS 开源 APP 订阅源",
   "identifier": "heyyypan.ios-open-source-sources",
   "subtitle": "精选开源 iOS 应用，自动跟踪官方 GitHub 更新。",
-  "description": "收录 AirBeep、Facet、WQManager、全局高刷、Samae 和 CatLoc。",
+  "description": "收录 AirBeep、Facet、WQManager、全局高刷、Samae、CatLoc 和 iReloc。",
   "website": "https://github.com/heyyypan/iOS-Open-Source-Sources",
   "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/source.png",
   "apps": [
@@ -126,6 +126,27 @@
           "size": 3606183,
           "localizedDescription": "CatLoc 1.0（Build 7），最低支持 iOS 18.0。\n\n- 支持外设直连和虚拟定位。\n- 新增首页「关于」入口，可再次打开使用说明并访问 GitHub 项目。\n- 主应用和隧道扩展的版本号及构建号已统一。\n\n附件为未签名 IPA，包含外设直连所需的 MFi 资源。安装前需要签名。\n",
           "minOSVersion": "18.0"
+        }
+      ]
+    },
+    {
+      "name": "iReloc",
+      "bundleIdentifier": "com.ireloc.ios",
+      "developerName": "copymuse",
+      "subtitle": "本机虚拟外设定位模拟工具。",
+      "localizedDescription": "iPhone 与 iPad 本机虚拟外设定位模拟工具，支持地图选点、轨迹模拟、虚拟摇杆、多源地图与 Apple 快捷指令。",
+      "tintColor": "5A8DEE",
+      "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/ireloc.png",
+      "developerWebsite": "https://github.com/copymuse/iReloc",
+      "versions": [
+        {
+          "version": "1.1.0",
+          "buildVersion": "10",
+          "date": "2026-12-10T12:20:10Z",
+          "downloadURL": "https://github.com/copymuse/iReloc/releases/download/1.1.0/iReloc-v1.1.0.ipa",
+          "size": 6845016,
+          "localizedDescription": "- **防盗卖与免责声明**：新增防盗卖提醒与法律免责声明。\n- **MFi-v3 凭据保护**：移除 IPA 包内明文 MFi 文件，改为加密内嵌保护凭据。\n- **UI 与交互优化**：全面优化各页面的界面与交互体验。\n- **定位防回弹与后台保活增强**：优化实时更新、软重连、NMEA 输出及后台运行稳定性。\n- **多语言文案优化**：完善 6 种语言的界面提示，并优化画中画刷新浮窗。",
+          "minOSVersion": "16.0"
         }
       ]
     }
