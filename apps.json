@@ -2,7 +2,7 @@
   "name": "iOS 开源 APP 订阅源",
   "identifier": "heyyypan.ios-open-source-sources",
   "subtitle": "精选开源 iOS 应用，自动跟踪官方 GitHub 更新。",
-  "description": "收录 AirBeep、Facet、WQManager、全局高刷和 Samae。",
+  "description": "收录 AirBeep、Facet、WQManager、全局高刷、Samae 和 CatLoc。",
   "website": "https://github.com/heyyypan/iOS-Open-Source-Sources",
   "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/source.png",
   "apps": [
@@ -105,6 +105,27 @@
           "size": 8638961,
           "localizedDescription": "Added Mobile Gestalt support for iOS 27.3-27.4 beta 1",
           "minOSVersion": "26.0"
+        }
+      ]
+    },
+    {
+      "name": "CatLoc",
+      "bundleIdentifier": "dev.catloc.ios",
+      "developerName": "iiranlin",
+      "subtitle": "外设定位、虚拟定位与内置隧道。",
+      "localizedDescription": "iPhone 本机定位工具，整合外设定位、虚拟定位与内置回环隧道。",
+      "tintColor": "5A8DEE",
+      "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/catloc.png",
+      "developerWebsite": "https://github.com/iiranlin/CatLoc",
+      "versions": [
+        {
+          "version": "1.0",
+          "buildVersion": "7",
+          "date": "2026-12-02T03:48:31Z",
+          "downloadURL": "https://github.com/iiranlin/CatLoc/releases/download/v1.0.0-build.7/CatLoc-1.0-7-unsigned.ipa",
+          "size": 3606183,
+          "localizedDescription": "CatLoc 1.0（Build 7），最低支持 iOS 18.0。\n\n- 支持外设直连和虚拟定位。\n- 新增首页「关于」入口，可再次打开使用说明并访问 GitHub 项目。\n- 主应用和隧道扩展的版本号及构建号已统一。\n\n附件为未签名 IPA，包含外设直连所需的 MFi 资源。安装前需要签名。\n",
+          "minOSVersion": "18.0"
         }
       ]
     }
