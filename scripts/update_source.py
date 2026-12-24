@@ -16,6 +16,7 @@ APPS = [
     {"repo":"hseons/WQManager","name":"WQManager","developer":"hseons","description":"iOS 应用数据管理、备份与缓存清理工具。","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/wqmanager.png"},
     {"repo":"Yoroin/GlobalRefresh-PiP","name":"全局高刷","developer":"Yoroin","description":"基于 iOS 画中画的悬浮窗工具，可辅助部分 ProMotion 设备获得更高刷新率表现。","subtitle":"全局高刷悬浮窗","developer_website":"https://github.com/Yoroin/GlobalRefresh-PiP","icon_url":"https://raw.githubusercontent.com/Yoroin/GlobalRefresh-PiP/master/assets/app-icon.png"},
     {"repo":"Mikasa-san/Samae","name":"Samae","developer":"Mikasa-san","description":"iOS 系统自定义工具箱，包含图标主题、壁纸、状态栏、系统设置与设备个性化功能。","subtitle":"iOS 系统自定义工具箱。","developer_website":"https://github.com/Mikasa-san/Samae","icon_url":"https://raw.githubusercontent.com/Mikasa-san/Samae/main/docs/icon-rounded.png"},
+    {"repo":"iiranlin/CatLoc","name":"CatLoc","developer":"iiranlin","description":"iPhone 本机定位工具，整合外设定位、虚拟定位与内置回环隧道。","subtitle":"外设定位、虚拟定位与内置隧道。","developer_website":"https://github.com/iiranlin/CatLoc","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/catloc.png"},
 ]
 S = requests.Session()
 S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
@@ -105,6 +106,8 @@ def main():
     for cfg in APPS:
         try:
             rel,asset,info,icon=inspect_latest(cfg)
+            if icon:
+                (ICON_DIR / (safe_icon_name(cfg["name"]) + ".png")).write_bytes(icon)
             v={
                 "version":str(info["CFBundleShortVersionString"]),
                 "buildVersion":str(info["CFBundleVersion"]),
@@ -136,7 +139,7 @@ def main():
         "name":"iOS 开源 APP 订阅源",
         "identifier":"heyyypan.ios-open-source-sources",
         "subtitle":"精选开源 iOS 应用，自动跟踪官方 GitHub 更新。",
-        "description":"收录 AirBeep、Facet、WQManager、全局高刷和 Samae。",
+        "description":"收录 AirBeep、Facet、WQManager、全局高刷、Samae 和 CatLoc。",
         "website":"https://github.com/heyyypan/iOS-Open-Source-Sources",
         "iconURL":f"{RAW}/icons/source.png",
         "apps":apps,
