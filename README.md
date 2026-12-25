@@ -11,6 +11,7 @@
 - Samae
 - CatLoc
 - iReloc
+- LiveContainer第三方修改版
 
 ## 添加订阅
 
