@@ -18,6 +18,7 @@ APPS = [
     {"repo":"Mikasa-san/Samae","name":"Samae","developer":"Mikasa-san","description":"iOS 系统自定义工具箱，包含图标主题、壁纸、状态栏、系统设置与设备个性化功能。","subtitle":"iOS 系统自定义工具箱。","developer_website":"https://github.com/Mikasa-san/Samae","icon_url":"https://raw.githubusercontent.com/Mikasa-san/Samae/main/docs/icon-rounded.png"},
     {"repo":"iiranlin/CatLoc","name":"CatLoc","developer":"iiranlin","description":"iPhone 本机定位工具，整合外设定位、虚拟定位与内置回环隧道。","subtitle":"外设定位、虚拟定位与内置隧道。","developer_website":"https://github.com/iiranlin/CatLoc","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/catloc.png"},
     {"repo":"copymuse/iReloc","name":"iReloc","developer":"copymuse","description":"iPhone 与 iPad 本机虚拟外设定位模拟工具，支持地图选点、轨迹模拟与快捷指令。","subtitle":"本机虚拟外设定位模拟工具。","developer_website":"https://github.com/copymuse/iReloc","icon_url":"https://raw.githubusercontent.com/copymuse/iReloc/main/docs/icon.png"},
+    {"repo":"wozofa-ship-it/LiveContainer-zh","name":"LiveContainer第三方修改版","developer":"wozofa-ship-it","description":"LiveContainer 第三方中文修改版，可在容器内运行 iOS 应用。注意：第三方构建可能访问容器内应用数据及钥匙串信息，请确认来源可信后使用。","subtitle":"LiveContainer 第三方中文修改版。","developer_website":"https://github.com/wozofa-ship-it/LiveContainer-zh","icon_url":"https://raw.githubusercontent.com/wozofa-ship-it/LiveContainer-zh/update/screenshots/livecontainer_icon.png","release_tag":"update","icon_filename":"livecontainer-third-party.png"},
 ]
 S = requests.Session()
 S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
@@ -66,19 +67,27 @@ def extract_app_icon(z, app_root, info):
     return best[1] if best else None
 
 def inspect_latest(cfg):
-    # Search recent stable releases instead of relying only on /releases/latest.
-    # Some projects publish release notes before the IPA asset is attached.
-    releases=get_json(f"{API}/repos/{cfg['repo']}/releases?per_page=20")
-    rel=None
-    assets=[]
-    for candidate in releases:
-        if candidate.get("draft") or candidate.get("prerelease"):
-            continue
-        candidate_assets=[a for a in candidate.get("assets",[]) if a.get("name","").lower().endswith(".ipa")]
-        if candidate_assets:
-            rel=candidate
-            assets=candidate_assets
-            break
+    # A configured release_tag may intentionally point to a rolling/nightly
+    # prerelease (e.g. the "update" tag); otherwise track the latest stable IPA.
+    if cfg.get("release_tag"):
+        rel=get_json(f"{API}/repos/{cfg['repo']}/releases/tags/{cfg['release_tag']}")
+        if rel.get("draft"):
+            raise RuntimeError("configured release is a draft")
+        assets=[a for a in rel.get("assets",[]) if a.get("name","").lower().endswith(".ipa")]
+    else:
+        # Search recent stable releases instead of relying only on /releases/latest.
+        # Some projects publish release notes before the IPA asset is attached.
+        releases=get_json(f"{API}/repos/{cfg['repo']}/releases?per_page=20")
+        rel=None
+        assets=[]
+        for candidate in releases:
+            if candidate.get("draft") or candidate.get("prerelease"):
+                continue
+            candidate_assets=[a for a in candidate.get("assets",[]) if a.get("name","").lower().endswith(".ipa")]
+            if candidate_assets:
+                rel=candidate
+                assets=candidate_assets
+                break
     if rel is None:
         raise RuntimeError("no recent stable release with an IPA asset")
     assets.sort(key=lambda a:("unsigned" not in a["name"].lower(),a["name"].lower()))
@@ -108,7 +117,7 @@ def main():
         try:
             rel,asset,info,icon=inspect_latest(cfg)
             if icon:
-                (ICON_DIR / (safe_icon_name(cfg["name"]) + ".png")).write_bytes(icon)
+                (ICON_DIR / cfg.get("icon_filename", safe_icon_name(cfg["name"]) + ".png")).write_bytes(icon)
             v={
                 "version":str(info["CFBundleShortVersionString"]),
                 "buildVersion":str(info["CFBundleVersion"]),
@@ -140,7 +149,7 @@ def main():
         "name":"iOS 开源 APP 订阅源",
         "identifier":"heyyypan.ios-open-source-sources",
         "subtitle":"精选开源 iOS 应用，自动跟踪官方 GitHub 更新。",
-        "description":"收录 AirBeep、Facet、WQManager、全局高刷、Samae、CatLoc 和 iReloc。",
+        "description":"收录 AirBeep、Facet、WQManager、全局高刷、Samae、CatLoc、iReloc 和 LiveContainer 第三方修改版。",
         "website":"https://github.com/heyyypan/iOS-Open-Source-Sources",
         "iconURL":f"{RAW}/icons/source.png",
         "apps":apps,
