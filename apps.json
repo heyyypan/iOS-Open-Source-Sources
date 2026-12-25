@@ -2,7 +2,7 @@
   "name": "iOS 开源 APP 订阅源",
   "identifier": "heyyypan.ios-open-source-sources",
   "subtitle": "精选开源 iOS 应用，自动跟踪官方 GitHub 更新。",
-  "description": "收录 AirBeep、Facet、WQManager、全局高刷、Samae、CatLoc 和 iReloc。",
+  "description": "收录 AirBeep、Facet、WQManager、全局高刷、Samae、CatLoc、iReloc 和 LiveContainer 第三方修改版。",
   "website": "https://github.com/heyyypan/iOS-Open-Source-Sources",
   "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/source.png",
   "apps": [
@@ -147,6 +147,27 @@
           "size": 6845016,
           "localizedDescription": "- **Anti-Reselling & Disclaimer**: Added clear anti-reselling notices and legal disclaimers.\r\n- **Fixed Plaintext MFi-v3 Credential Exposure in IPA**: Removed plaintext `MFi/` files from the `.ipa` bundle and switched to encrypted embedded credential protection.\r\n- **Comprehensive AI-Assisted UI & UX Polish**: Refined the UI and interaction experience across all screens with AI assistance for a cleaner interface and smoother, friendlier interactions.\r\n- **Anti-Snapback & Background Keep-Alive Enhancements**: Eliminated void-fix gaps during live updates and soft reconnects, added high-authority distant NMEA output, smooth micro-drift, `CLBackgroundActivitySession` authorization guards, and expanded `gs-loc` anti-snapback rules.\r\n- **Copy & Localization Refinements**: Polished user-facing copy across all 6 languages into clear, plain guidance and added Settings navigation hints to the PiP refresh overlay.",
           "minOSVersion": "16.0"
+        }
+      ]
+    },
+    {
+      "name": "LiveContainer第三方修改版",
+      "bundleIdentifier": "com.kdt.livecontainer",
+      "developerName": "wozofa-ship-it",
+      "subtitle": "LiveContainer 第三方中文修改版。",
+      "localizedDescription": "LiveContainer 第三方中文修改版，可在容器内运行 iOS 应用。注意：第三方构建可能访问容器内应用数据及钥匙串信息，请确认来源可信后使用。",
+      "tintColor": "5A8DEE",
+      "iconURL": "https://raw.githubusercontent.com/wozofa-ship-it/LiveContainer-zh/update/screenshots/livecontainer_icon.png",
+      "developerWebsite": "https://github.com/wozofa-ship-it/LiveContainer-zh",
+      "versions": [
+        {
+          "version": "3.8.868",
+          "buildVersion": "3.8.868",
+          "date": "2026-12-05T19:23:38Z",
+          "downloadURL": "https://github.com/wozofa-ship-it/LiveContainer-zh/releases/download/update/LiveContainer.ipa",
+          "size": 32800616,
+          "localizedDescription": "LiveContainer 第三方中文修改版滚动更新（update 渠道）。当前 IPA 内实际版本号与构建号均为 3.8.868。此版本包含 LiveContainer 相关功能更新，具体变更见项目 Release 说明。\n\n注意：这是第三方修改构建，并非 LiveContainer 官方发行版。第三方构建可能访问 LiveContainer 容器内应用数据及钥匙串信息，请确认来源可信后再安装。",
+          "minOSVersion": "15.0"
         }
       ]
     }
