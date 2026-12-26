@@ -164,8 +164,8 @@
           "version": "3.8.880",
           "buildVersion": "3.8.880",
           "date": "2026-12-26T14:34:58Z",
-          "downloadURL": "https://github.com/wozofa-ship-it/LiveContainer-zh/releases/download/update/LiveContainer%2BSideStore.ipa",
-          "size": 16046396,
+          "downloadURL": "https://github.com/wozofa-ship-it/LiveContainer-zh/releases/download/update/LiveContainer.ipa",
+          "size": 6010231,
           "localizedDescription": "**Commit:** [97d7c0c3111db3f97bd90766ad2f246586c7f3c9](https://github.com/wozofa-ship-it/LiveContainer-zh/commit/97d7c0c3111db3f97bd90766ad2f246586c7f3c9)\n**Message:** 3.8.879: widget batch icon heal/no-retry-loop, cap64+scale1 thumb, status-bar stale-tap/native style, native bar safe-area\n\nThis is an update release [created automatically with GitHub Actions workflow](https://github.com/wozofa-ship-it/LiveContainer-zh/actions/runs/51958816493/attempts/1).",
           "minOSVersion": "15.0"
         }
