@@ -161,12 +161,12 @@
       "developerWebsite": "https://github.com/wozofa-ship-it/LiveContainer-zh",
       "versions": [
         {
-          "version": "3.8.880",
-          "buildVersion": "3.8.880",
-          "date": "2026-12-26T14:34:58Z",
+          "version": "3.8.889",
+          "buildVersion": "3.8.889",
+          "date": "2026-12-26T20:35:21Z",
           "downloadURL": "https://github.com/wozofa-ship-it/LiveContainer-zh/releases/download/update/LiveContainer.ipa",
-          "size": 6010231,
-          "localizedDescription": "**Commit:** [97d7c0c3111db3f97bd90766ad2f246586c7f3c9](https://github.com/wozofa-ship-it/LiveContainer-zh/commit/97d7c0c3111db3f97bd90766ad2f246586c7f3c9)\n**Message:** 3.8.879: widget batch icon heal/no-retry-loop, cap64+scale1 thumb, status-bar stale-tap/native style, native bar safe-area\n\nThis is an update release [created automatically with GitHub Actions workflow](https://github.com/wozofa-ship-it/LiveContainer-zh/actions/runs/51958816493/attempts/1).",
+          "size": 6042269,
+          "localizedDescription": "**Commit:** [17ada92c0cabaaa64021d2e887002bb4e6e06526](https://github.com/wozofa-ship-it/LiveContainer-zh/commit/17ada92c0cabaaa64021d2e887002bb4e6e06526)\n**Message:** 3.8.888: tab shrink on short App page, guest status drawer, widget pick fullest snapshot\n\nThis is an update release [created automatically with GitHub Actions workflow](https://github.com/wozofa-ship-it/LiveContainer-zh/actions/runs/52002039814/attempts/1).",
           "minOSVersion": "15.0"
         }
       ]
