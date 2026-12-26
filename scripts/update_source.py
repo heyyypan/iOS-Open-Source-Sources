@@ -19,7 +19,7 @@ APPS = [
     {"repo":"Mikasa-san/Samae","name":"Samae","developer":"Mikasa-san","description":"iOS 系统自定义工具箱，包含图标主题、壁纸、状态栏、系统设置与设备个性化功能。","subtitle":"iOS 系统自定义工具箱。","developer_website":"https://github.com/Mikasa-san/Samae","icon_url":"https://raw.githubusercontent.com/Mikasa-san/Samae/main/docs/icon-rounded.png"},
     {"repo":"iiranlin/CatLoc","name":"CatLoc","developer":"iiranlin","description":"iPhone 本机定位工具，整合外设定位、虚拟定位与内置回环隧道。","subtitle":"外设定位、虚拟定位与内置隧道。","developer_website":"https://github.com/iiranlin/CatLoc","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/catloc.png"},
     {"repo":"copymuse/iReloc","name":"iReloc","developer":"copymuse","description":"iPhone 与 iPad 本机虚拟外设定位模拟工具，支持地图选点、轨迹模拟与快捷指令。","subtitle":"本机虚拟外设定位模拟工具。","developer_website":"https://github.com/copymuse/iReloc","icon_url":"https://raw.githubusercontent.com/copymuse/iReloc/main/docs/icon.png"},
-    {"repo":"wozofa-ship-it/LiveContainer-zh","name":"LiveContainer第三方修改版","developer":"wozofa-ship-it","description":"LiveContainer 第三方中文修改版，可在容器内运行 iOS 应用。注意：第三方构建可能访问容器内应用数据及钥匙串信息，请确认来源可信后使用。","subtitle":"LiveContainer 第三方中文修改版。","developer_website":"https://github.com/wozofa-ship-it/LiveContainer-zh","icon_url":"https://raw.githubusercontent.com/wozofa-ship-it/LiveContainer-zh/update/screenshots/livecontainer_icon.png","release_tag":"update","icon_filename":"livecontainer-third-party.png"},
+    {"repo":"wozofa-ship-it/LiveContainer-zh","name":"LiveContainer第三方修改版","developer":"wozofa-ship-it","description":"LiveContainer 第三方中文修改版，可在容器内运行 iOS 应用。注意：第三方构建可能访问容器内应用数据及钥匙串信息，请确认来源可信后使用。","subtitle":"LiveContainer 第三方中文修改版。","developer_website":"https://github.com/wozofa-ship-it/LiveContainer-zh","icon_url":"https://raw.githubusercontent.com/wozofa-ship-it/LiveContainer-zh/update/screenshots/livecontainer_icon.png","release_tag":"update","preferred_asset":"LiveContainer.ipa","icon_filename":"livecontainer-third-party.png"},
 ]
 S = requests.Session()
 S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
@@ -91,7 +91,8 @@ def inspect_latest(cfg):
                 break
     if rel is None:
         raise RuntimeError("no recent stable release with an IPA asset")
-    assets.sort(key=lambda a:("unsigned" not in a["name"].lower(),a["name"].lower()))
+    preferred=cfg.get("preferred_asset","").lower()
+    assets.sort(key=lambda a:(a["name"].lower()!=preferred, "unsigned" not in a["name"].lower(), a["name"].lower()))
     asset=assets[0]
     r=S.get(asset["browser_download_url"],timeout=180); r.raise_for_status()
     data=r.content
