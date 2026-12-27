@@ -161,12 +161,12 @@
       "developerWebsite": "https://github.com/wozofa-ship-it/LiveContainer-zh",
       "versions": [
         {
-          "version": "3.8.895",
-          "buildVersion": "3.8.895",
-          "date": "2026-12-27T13:25:39Z",
+          "version": "3.8.897",
+          "buildVersion": "3.8.897",
+          "date": "2026-12-27T19:43:40Z",
           "downloadURL": "https://github.com/wozofa-ship-it/LiveContainer-zh/releases/download/update/LiveContainer.ipa",
-          "size": 6039860,
-          "localizedDescription": "**Commit:** [2ff10f3e830d3bdd2bf878eb8bdb30bddb3b5087](https://github.com/wozofa-ship-it/LiveContainer-zh/commit/2ff10f3e830d3bdd2bf878eb8bdb30bddb3b5087)\n**Message:** 3.8.894: intermittent freeze fix (strip-only bar color sampling, stable-stop sampling, widget sync coalesce)\n\nThis is an update release [created automatically with GitHub Actions workflow](https://github.com/wozofa-ship-it/LiveContainer-zh/actions/runs/52112026144/attempts/1).",
+          "size": 6039441,
+          "localizedDescription": "**Commit:** [06a3f09d3daddc16be33cf3e46b6aef803c78af6](https://github.com/wozofa-ship-it/LiveContainer-zh/commit/06a3f09d3daddc16be33cf3e46b6aef803c78af6)\n**Message:** 3.8.896: top bar color follow (fallback not stable, guest-width strip sample, resume on appear), status strip covered by unified color (virtual+ native), search overlay no layout shift, drawer top overscroll keep status bar, icon predecode async fix\n\nThis is an update release [created automatically with GitHub Actions workflow](https://github.com/wozofa-ship-it/LiveContainer-zh/actions/runs/52157693794/attempts/1).",
           "minOSVersion": "15.0"
         }
       ]
