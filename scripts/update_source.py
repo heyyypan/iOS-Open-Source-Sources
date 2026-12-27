@@ -10,7 +10,7 @@ OUTPUT = ROOT / "apps.json"
 ICON_DIR = ROOT / "icons"
 API = "https://api.github.com"
 RAW = "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main"
-# The rolling LiveContainer update tag is checked on every scheduled run.
+# Rolling LiveContainer update tag: refresh on every run; checked manually 2026-12-27.
 APPS = [
     {"repo":"LinkPass888/AirBeep","name":"AirBeep","developer":"LinkPass888","description":"自定义录音提示音工具。","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/airbeep.png"},
     {"repo":"huami1314/Facet","name":"Facet","developer":"huami1314","description":"iOS 钱包卡面、状态栏与系统自定义工具。","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/facet.png"},
