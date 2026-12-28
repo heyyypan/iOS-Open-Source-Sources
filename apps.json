@@ -161,12 +161,12 @@
       "developerWebsite": "https://github.com/wozofa-ship-it/LiveContainer-zh",
       "versions": [
         {
-          "version": "3.8.897",
-          "buildVersion": "3.8.897",
-          "date": "2026-12-27T19:43:40Z",
+          "version": "3.8.899",
+          "buildVersion": "3.8.899",
+          "date": "2026-12-28T06:14:31Z",
           "downloadURL": "https://github.com/wozofa-ship-it/LiveContainer-zh/releases/download/update/LiveContainer.ipa",
-          "size": 6039441,
-          "localizedDescription": "**Commit:** [06a3f09d3daddc16be33cf3e46b6aef803c78af6](https://github.com/wozofa-ship-it/LiveContainer-zh/commit/06a3f09d3daddc16be33cf3e46b6aef803c78af6)\n**Message:** 3.8.896: top bar color follow (fallback not stable, guest-width strip sample, resume on appear), status strip covered by unified color (virtual+ native), search overlay no layout shift, drawer top overscroll keep status bar, icon predecode async fix\n\nThis is an update release [created automatically with GitHub Actions workflow](https://github.com/wozofa-ship-it/LiveContainer-zh/actions/runs/52157693794/attempts/1).",
+          "size": 6040695,
+          "localizedDescription": "**Commit:** [391b9506177947c83644768d628f938d98aeacd8](https://github.com/wozofa-ship-it/LiveContainer-zh/commit/391b9506177947c83644768d628f938d98aeacd8)\n**Message:** 3.8.898: search back to safeAreaInset (896 overlay covered icons/source title/web-search row), clear X 32pt hit + non-interactive capsule glass, web window right button stop icon not close X + topmost dismiss fallback, icon predecode async\n\nThis is an update release [created automatically with GitHub Actions workflow](https://github.com/wozofa-ship-it/LiveContainer-zh/actions/runs/52234338191/attempts/1).",
           "minOSVersion": "15.0"
         }
       ]
