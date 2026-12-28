@@ -41,4 +41,11 @@ jobs:
             exit 0
           fi
           git commit -m "chore: update iOS app source"
-          git push
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push && exit 0
+            echo "Push attempt ${attempt} failed; retrying after syncing main..."
+            git rebase --abort || true
+            sleep $((attempt * 3))
+          done
+          echo "::error::Could not push generated source after 3 attempts"
+          exit 1
