@@ -19,25 +19,62 @@ APPS = [
     {"repo":"Mikasa-san/Samae","name":"Samae","developer":"Mikasa-san","description":"iOS 系统自定义工具箱，包含图标主题、壁纸、状态栏、系统设置与设备个性化功能。","subtitle":"iOS 系统自定义工具箱。","developer_website":"https://github.com/Mikasa-san/Samae","icon_url":"https://raw.githubusercontent.com/Mikasa-san/Samae/main/docs/icon-rounded.png"},
     {"repo":"iiranlin/CatLoc","name":"CatLoc","developer":"iiranlin","description":"iPhone 本机定位工具，整合外设定位、虚拟定位与内置回环隧道。","subtitle":"外设定位、虚拟定位与内置隧道。","developer_website":"https://github.com/iiranlin/CatLoc","icon_url":"https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/catloc.png"},
     {"repo":"copymuse/iReloc","name":"iReloc","developer":"copymuse","description":"iPhone 与 iPad 本机虚拟外设定位模拟工具，支持地图选点、轨迹模拟与快捷指令。","subtitle":"本机虚拟外设定位模拟工具。","developer_website":"https://github.com/copymuse/iReloc","icon_url":"https://raw.githubusercontent.com/copymuse/iReloc/main/docs/icon.png"},
-    {"repo":"wozofa-ship-it/LiveContainer-zh","name":"LiveContainer第三方修改版","developer":"wozofa-ship-it","description":"LiveContainer 第三方中文修改版，可在容器内运行 iOS 应用。注意：第三方构建可能访问容器内应用数据及钥匙串信息，请确认来源可信后使用。","subtitle":"LiveContainer 第三方中文修改版。","developer_website":"https://github.com/wozofa-ship-it/LiveContainer-zh","icon_url":"https://raw.githubusercontent.com/wozofa-ship-it/LiveContainer-zh/update/screenshots/livecontainer_icon.png","release_tag":"update","preferred_asset":"LiveContainer.ipa","icon_filename":"livecontainer-third-party.png"},
+    {"repo":"wozofa-ship-it/LiveContainer-zh","name":"LiveContainer第三方修改版","developer":"wozofa-ship-it","description":"LiveContainer 第三方中文修改版，可在容器内运行 iOS 应用。注意：第三方构建可能访问容器内应用数据及钥匙串信息，请确认来源可信后使用。","subtitle":"LiveContainer 第三方中文修改版。","developer_website":"https://github.com/wozofa-ship-it/LiveContainer-zh","icon_url":"https://raw.githubusercontent.com/wozofa-ship-it/LiveContainer-zh/update/screenshots/livecontainer_icon.png","release_tag":"update","preferred_asset":"LiveContainer.ipa","expected_bundle_id":"com.kdt.livecontainer","critical":True,"icon_filename":"livecontainer-third-party.png"},
 ]
 S = requests.Session()
-S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28"})
+S.headers.update({"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28","Cache-Control":"no-cache","User-Agent":"iOS-Open-Source-Sources-Updater"})
 if os.getenv("GITHUB_TOKEN"):
     S.headers["Authorization"] = "Bearer " + os.environ["GITHUB_TOKEN"]
 
 def get_json(url):
     last_error = None
-    for attempt in range(3):
+    for attempt in range(4):
         try:
             r=S.get(url,timeout=60)
             r.raise_for_status()
             return r.json()
-        except requests.RequestException as e:
+        except (requests.RequestException, ValueError) as e:
             last_error = e
-            if attempt == 2: raise
-            time.sleep(2 ** attempt)
+            if attempt == 3: raise
+            delay = min(2 ** attempt, 8)
+            print(f"Retrying GitHub API request in {delay}s ({attempt + 1}/3): {e}")
+            time.sleep(delay)
     raise last_error
+
+def download_ipa(asset):
+    expected_size = asset.get("size")
+    last_error = None
+    for attempt in range(4):
+        try:
+            r = S.get(asset["browser_download_url"], timeout=180, headers={"Cache-Control":"no-cache"})
+            r.raise_for_status()
+            data = r.content
+            if not data.startswith(b"PK"):
+                raise RuntimeError("downloaded asset is not a ZIP/IPA")
+            if expected_size and len(data) != expected_size:
+                raise RuntimeError(f"IPA size mismatch: expected {expected_size}, received {len(data)}")
+            with zipfile.ZipFile(io.BytesIO(data)) as z:
+                bad = z.testzip()
+                if bad:
+                    raise RuntimeError(f"corrupt IPA archive entry: {bad}")
+            return data
+        except (requests.RequestException, zipfile.BadZipFile, RuntimeError) as e:
+            last_error = e
+            if attempt == 3: raise
+            delay = min(2 ** attempt, 8)
+            print(f"Retrying IPA download in {delay}s ({attempt + 1}/3): {e}")
+            time.sleep(delay)
+    raise last_error
+
+def write_step_summary(rows):
+    summary = os.getenv("GITHUB_STEP_SUMMARY")
+    if not summary:
+        return
+    lines = ["## iOS 应用订阅源更新检查", "", "| 应用 | 检查结果 | 上游 Release | IPA 文件 | 发布时间 |", "|---|---|---|---|---|"]
+    for row in rows:
+        lines.append("| " + " | ".join(str(row.get(k, "—")).replace("|", "\\|").replace("\n", " ") for k in ("app", "status", "release", "asset", "published")) + " |")
+    with open(summary, "a", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
 
 def safe_icon_name(name):
     return re.sub(r"[^a-z0-9-]+","-",name.lower()).strip("-")
@@ -92,11 +129,15 @@ def inspect_latest(cfg):
     if rel is None:
         raise RuntimeError("no recent stable release with an IPA asset")
     preferred=cfg.get("preferred_asset","").lower()
-    assets.sort(key=lambda a:(a["name"].lower()!=preferred, "unsigned" not in a["name"].lower(), a["name"].lower()))
-    asset=assets[0]
-    r=S.get(asset["browser_download_url"],timeout=180); r.raise_for_status()
-    data=r.content
-    if not data.startswith(b"PK"): raise RuntimeError("asset is not a valid ZIP/IPA")
+    if preferred:
+        matches=[a for a in assets if a.get("name","").lower() == preferred]
+        if not matches:
+            raise RuntimeError(f"required IPA asset not found: {cfg['preferred_asset']}; available: {', '.join(a.get('name','') for a in assets)}")
+        asset=matches[0]
+    else:
+        assets.sort(key=lambda a:("unsigned" not in a["name"].lower(), a["name"].lower()))
+        asset=assets[0]
+    data=download_ipa(asset)
     with zipfile.ZipFile(io.BytesIO(data)) as z:
         paths=[n for n in z.namelist() if n.startswith("Payload/") and n.endswith(".app/Info.plist") and ".appex/" not in n]
         if not paths: raise RuntimeError("IPA has no main app Info.plist")
@@ -105,6 +146,9 @@ def inspect_latest(cfg):
         icon=extract_app_icon(z,info_path.rsplit("/",1)[0]+"/",info)
     keys=("CFBundleIdentifier","CFBundleShortVersionString","CFBundleVersion")
     if any(not info.get(k) for k in keys): raise RuntimeError("IPA Info.plist lacks bundle/version/build metadata")
+    expected_bundle=cfg.get("expected_bundle_id")
+    if expected_bundle and info["CFBundleIdentifier"] != expected_bundle:
+        raise RuntimeError(f"unexpected Bundle ID: {info['CFBundleIdentifier']} (expected {expected_bundle})")
     return rel,asset,info,icon
 
 def main():
@@ -115,6 +159,8 @@ def main():
         except Exception: pass
     apps=[]
     failures=[]
+    critical_failures=[]
+    summary_rows=[]
     for cfg in APPS:
         try:
             rel,asset,info,icon=inspect_latest(cfg)
@@ -141,9 +187,14 @@ def main():
                 "versions":[v],
             }
             apps.append(app)
-            print(f"OK {cfg['name']}: {rel['tag_name']} -> {v['version']} ({v['buildVersion']}) {info['CFBundleIdentifier']}")
+            print(f"OK {cfg['name']}: tag={rel.get('tag_name')} release={rel.get('name')} published={rel.get('published_at')} asset={asset['name']} -> {v['version']} ({v['buildVersion']}) {info['CFBundleIdentifier']}")
+            summary_rows.append({"app":cfg["name"],"status":"成功："+v["version"],"release":rel.get("name") or rel.get("tag_name"),"asset":asset["name"],"published":rel.get("published_at")})
         except Exception as e:
-            print(f"::warning::Could not update {cfg['name']} from {cfg['repo']}: {e}")
+            message=f"{cfg['name']} ({cfg['repo']}): {e}"
+            print(f"::warning::Could not update {message}")
+            summary_rows.append({"app":cfg["name"],"status":"失败（保留旧版本）","release":"—","asset":str(e),"published":"—"})
+            if cfg.get("critical"):
+                critical_failures.append(message)
             if cfg["name"] in old: apps.append(old[cfg["name"]])
             else: failures.append(cfg["repo"])
     if failures: raise RuntimeError("No verified IPA or previous entry for: "+", ".join(failures))
@@ -157,5 +208,8 @@ def main():
         "apps":apps,
     }
     OUTPUT.write_text(json.dumps(source,ensure_ascii=False,indent=2)+"\n")
+    write_step_summary(summary_rows)
+    if critical_failures:
+        raise RuntimeError("Critical source check failed: " + "; ".join(critical_failures))
 
 if __name__=="__main__": main()
