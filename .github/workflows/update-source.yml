@@ -8,7 +8,7 @@ on:
       - '.github/workflows/update-source.yml'
   workflow_dispatch:
   schedule:
-    - cron: "17 * * * *"
+    - cron: "0,40 * * * *"
 
 permissions:
   contents: write
