@@ -36,12 +36,12 @@
       "iconURL": "https://raw.githubusercontent.com/heyyypan/iOS-Open-Source-Sources/main/icons/facet.png",
       "versions": [
         {
-          "version": "0.4.4",
-          "buildVersion": "6",
-          "date": "2026-12-29T13:35:18Z",
-          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.4/Facet_0.4.4.ipa",
-          "size": 4107636,
-          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.4/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Fixed\n\n- Fixed the A18 / M5 (iPhone 16 series) devices being unsupported.\n- Fixed SpringBoard becoming laggy after using the status-bar clock seconds.\n\n### Changed\n\n- App icon changes now batch — change several apps, then refresh the Home Screen once.\n\n",
+          "version": "0.4.5",
+          "buildVersion": "7",
+          "date": "2026-12-29T18:09:42Z",
+          "downloadURL": "https://github.com/huami1314/Facet/releases/download/v0.4.5/Facet_0.4.5.ipa",
+          "size": 4176267,
+          "localizedDescription": "English | [简体中文](https://github.com/huami1314/Facet/blob/v0.4.5/CHANGELOG_ZH-CN.md)\n\nSupports iOS/iPadOS 27.0–27.2.1.\n\n### Added\n\n- Lock Screen clock font: import any font to restyle the Lock Screen clock digits, with adjustable size and spacing and a live preview.\n\n",
           "minOSVersion": "16.0"
         }
       ]
@@ -98,12 +98,12 @@
       "developerWebsite": "https://github.com/Mikasa-san/Samae",
       "versions": [
         {
-          "version": "3.1",
-          "buildVersion": "8",
-          "date": "2026-12-29T06:55:45Z",
-          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.1/Samae_3.1.ipa",
-          "size": 19092895,
-          "localizedDescription": "# Samae 3.1\r\n\r\nBlock OS updates with an Apple TV profile, a new Control Center tool, Home Screen layout sorting with real icons, a System Caches cleaner, and WebClips fixes — plus a reliability pass so every change applies live, full localization across all 14 languages, and a reworked Terminus engine.\r\n\r\n## Software Updates\r\n- **Block updates with an Apple TV profile** — the OTA tool can point MobileAsset at a tvOS seed catalog (with the matching seed and audience keys) so iOS finds no applicable update.\r\n- Every key in the profile — MobileAsset audience, the four asset server URLs, seed group, seed program and the Feedback Assistant flag — is now individually editable in the Software Updates section.\r\n\r\n## Control Center\r\n- New **Control Center** tool: arrange controls, try presets, and adjust module options, with a live layout preview and the legacy module list.\r\n\r\n## Home Screen\r\n- New **Layout & Sorting**: sort and preview your Home Screen pages. The preview now shows **real app icons**, and **WebClips appear by name with their icon** instead of a hex folder ID.\r\n\r\n## Maintenance\r\n- New **System Caches** cleaner frees space from system cache folders, with re-downloadable or re-indexable folders flagged before you clean.\r\n\r\n## WebClips\r\n- WebClips are resolved by their title and icon. **Icon Themes** renews the WebClips grant and retries a denied create, and storage-class paths are requested from the Terminus helper service.\r\n\r\n## Reliability\r\n- **Everything applies live.** Every Apply and Restore now flushes cfprefsd and posts the domain's reload notifications, so changes take effect without a reboot.\r\n- **UIKit** apply now refreshes cfprefsd too and offers a **Refresh SpringBoard** button.\r\n- Tools that read system paths (like System Caches) now open full file access at launch and on entry, so they work on first open without needing **Test Access**.\r\n\r\n## Languages\r\n- **Full localization** — every screen and message across the app is now translated in all **14 languages**.\r\n\r\n## Under the hood\r\n- The **Terminus** access engine was reorganized and expanded with new device support.\r\n- Removed the in-app update checker.\r\n- Launch Images, the Cloud gallery, and the Morph/Video editors and Vault received fixes and polish.",
+          "version": "3.3",
+          "buildVersion": "17",
+          "date": "2026-12-29T16:38:53Z",
+          "downloadURL": "https://github.com/Mikasa-san/Samae/releases/download/3.3/Samae_3.3.ipa",
+          "size": 19581879,
+          "localizedDescription": "# Samae 3.3\n\nA major Terminus update with more confirmed devices, Experimental device support, and a new set of one-shot SpringBoard tweaks.\n\n## Terminus Beta 6 engine\n\n- Synced the bundled Terminus integration to upstream Beta 6 (main at `620b70d`), including **560 exact device/build profiles** and a kernel manifest. The default allowlist admits 151 pairs; 21 more can be tried through Experimental; beta builds get kernel access and file tools only.\n- **iPhone 16, 16 Plus and 16 Pro Max** on iOS 27.2.1 get the new write method and lower memory use while getting kernel access.\n- **iPhone 15 Pro and 15 Pro Max** on 27.2 and 27.2.1 can reach the Home Screen again; the engine finds the required value on the phone itself.\n- **iPhone 11 on 27.2** (build `24B120`) uses the `24B119` kernelcache and offsets. **iPhone 16 Pro Max** on 27.2 beta 2 (`24B5089g`) now has a runtime-validated RemoteCall target and supports tweaks.\n- **iPhone 13** models resolve their live process list again, iPhone 17 on 27.2.1 has its own `allproc` row, and the **A17 Pro shared-cache slide** fix covers 27.0.1.\n- The sealed model set is now **11 HWX templates**; the iPad Air 5/M1 profile is admitted on iPadOS 27.0 and 27.0.1.\n- Terminus kernel access remains limited to iOS 27.0–27.2.1. iOS 27.3 and later keep the hotd0g/Splork route.\n\n## Experimental devices\n\n- **Settings → Access** now has an **Experimental Terminus** switch when the device has a provisional manifest profile that is not on the default allowlist yet. Enabling it can make a run fail or restart the iPhone; the existing **Run Terminus** confirmation still applies.\n- Devices that the upstream project has not confirmed can now be tried without waiting for a new Samae build.\n\n## One-Shot Tweaks\n\n- New **One-Shot Tweaks** tool: Disable App Library, Disable Icon Fly-In, Hide New App Dots, Hide Dock Background, Hide Page Dots, Zero Wake Animation, Zero Backlight Fade, Double-Tap to Lock, and Drag Coefficient.\n- **Home Layout Extras** adds Home Screen and Dock padding and per-icon scaling, including smaller icons.\n- **iPad Dock** now works on iOS 27. The installed Dock and SBCustomizer include the upstream Beta 6 fixes.\n- One Apply handles all selected one-shot tweaks in a single SpringBoard session. Terminus still allows one session per launch, so reopen Samae before another Apply or Restore.\n\n## Names and cleanup\n\n- App-visible names, errors, logs, localization and release history now use **Samae** and **Terminus** instead of third-party names. Upstream source and license notices remain.\n- The Terminus tree is reorganized for clarity: TitleCase folders (`Tweaks`, `Kernel`, `Utils`, `Research`, `Engine/Sources`, `Engine/Resources`, `Engine/ThirdParty`) and `SamaeTerminus...` names for Samae-owned files and symbols. Legacy third-party internal identifiers are gone; the bundled AGPL license file is `LICENSE-AGPL-3.0.txt`.\n\n## Build\n\n- Version **3.3 (17)**, arm64e.\n",
           "minOSVersion": "26.0"
         }
       ]
